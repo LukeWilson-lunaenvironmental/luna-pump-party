@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>50% Off New Contract! — Luna Environmental</title>
+<title>50% Off New Contract — Luna Environmental</title>
 <meta name="description" content="Luna Environmental is offering 50% off your first 6 months of aerobic septic maintenance. Already with another provider? We'll handle the switch — no charges until your current contract expires.">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1243,8 +1243,14 @@
       customer_type: currentMode === 'switch' ? 'Switcher' : 'New Customer',
       current_contract_expiry: expiry || 'N/A',
       offer: '50% Off First 6 Months',
-      source: 'Landing Page'
+      source: 'Landing Page',
+      page_url: window.location.href
     };
+
+    var urlParams = new URLSearchParams(window.location.search);
+    urlParams.forEach(function(value, key) {
+      payload[key] = value;
+    });
 
     if (GHL_WEBHOOK_URL && GHL_WEBHOOK_URL !== 'YOUR_GHL_WEBHOOK_URL_HERE') {
       var formData = new FormData();
