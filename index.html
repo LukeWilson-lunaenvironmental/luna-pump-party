@@ -1384,7 +1384,7 @@
       payload[key] = value;
     });
 
-    if (GHL_WEBHOOK_URL && GHL_WEBHOOK_URL !== 'YOUR_GHL_WEBHOOK_URL_HERE') {
+    if (GHL_WEBHOOK_URL && GHL_WEBHOOK_URL !== 'https://hooks.zapier.com/hooks/catch/15274968/4ozh6h3/') {
       var formData = new FormData();
       Object.keys(payload).forEach(function(key) {
         formData.append(key, payload[key]);
